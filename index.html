@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIFA World Cup 2026™ | Ставки на победителя</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy:   #001E62;
+      --teal:   #00A99D;
+      --red:    #E4002B;
+      --gold:   #F5A200;
+      --white:  #FFFFFF;
+      --light:  #EEF4F8;
+      --card:   rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #001240 0%, #001E62 45%, #003080 70%, #005555 100%);
+      padding: 0 1rem 3rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(0,169,157,0.18) 0%, transparent 55%),
+        radial-gradient(circle at 80% 30%, rgba(228,0,43,0.12) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(245,162,0,0.10) 0%, transparent 40%);
+      pointer-events: none;
+    }
+    .hero-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-nav .brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 2px;
+      color: var(--teal);
+    }
+    .pool-badge {
+      background: linear-gradient(135deg, var(--gold), #ff9500);
+      color: #000;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .pool-badge:hover { transform: scale(1.05); }
+
+    .trophy-icon {
+      font-size: 5rem;
+      margin: 2rem 0 1rem;
+      filter: drop-shadow(0 0 30px rgba(245,162,0,0.5));
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      letter-spacing: 4px;
+      line-height: 1;
+      background: linear-gradient(90deg, var(--white) 0%, var(--teal) 50%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.4rem;
+    }
+    .hero .subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-stat .lbl {
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--teal), #007a75);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 2.5rem;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,169,157,0.4); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--teal);
+      border: 2px solid var(--teal);
+      padding: 0.7rem 1.8rem;
+      border-radius: 100px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .btn-secondary:hover { background: var(--teal); color: var(--white); }
+
+    .btn-danger {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-danger:hover { opacity: 0.85; }
+
+    .btn-winner {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-winner:hover { opacity: 0.85; }
+
+    .btn-restore {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      border: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-restore:hover { opacity: 0.75; }
+
+    /* ── SECTIONS ─────────────────────────────────────── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--teal), transparent);
+      margin-bottom: 2rem;
+    }
+
+    /* ── BET FORM ─────────────────────────────────────── */
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      backdrop-filter: blur(10px);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    @media(max-width:600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 0.5rem;
+    }
+    .field input {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus { border-color: var(--teal); }
+    .field input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .team-select-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .selected-count {
+      background: var(--teal);
+      color: var(--white);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-weight: 700;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      max-height: 520px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+    .groups-grid::-webkit-scrollbar { width: 4px; }
+    .groups-grid::-webkit-scrollbar-track { background: transparent; }
+    .groups-grid::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+
+    .group-block {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .group-header {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+    .team-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 0.55rem 0.8rem;
+      color: var(--white);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 0.4rem;
+      text-align: left;
+    }
+    .team-btn:last-child { margin-bottom: 0; }
+    .team-btn:hover:not(.disabled) {
+      background: rgba(0,169,157,0.15);
+      border-color: var(--teal);
+    }
+    .team-btn.selected {
+      background: rgba(0,169,157,0.25);
+      border-color: var(--teal);
+      font-weight: 600;
+    }
+    .team-btn.eliminated {
+      opacity: 0.4;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+    .team-btn.winner-team {
+      background: rgba(245,162,0,0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .team-btn.disabled:not(.eliminated) {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .check-icon { font-size: 0.9rem; margin-left: auto; opacity: 0; transition: opacity 0.2s; }
+    .team-btn.selected .check-icon { opacity: 1; }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .form-hint {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+    }
+    #form-error {
+      color: var(--red);
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.2em;
+    }
+
+    /* ── BETS TABLE ───────────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead { background: rgba(0,169,157,0.15); }
+    thead th {
+      padding: 1rem 1.2rem;
+      text-align: left;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-top: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    tbody tr:hover { background: rgba(255,255,255,0.04); }
+    tbody td {
+      padding: 0.9rem 1.2rem;
+      vertical-align: middle;
+    }
+    td.rank {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.3);
+      width: 48px;
+    }
+    td.player-name { font-weight: 600; }
+    .team-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255,255,255,0.08);
+      border-radius: 100px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.78rem;
+      margin: 0.15rem;
+      white-space: nowrap;
+    }
+    .team-tag.out {
+      background: rgba(228,0,43,0.15);
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+    .team-tag.alive {
+      background: rgba(0,169,157,0.2);
+      border: 1px solid rgba(0,169,157,0.4);
+    }
+    .team-tag.won {
+      background: rgba(245,162,0,0.25);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .prob-bar-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 130px;
+    }
+    .prob-bar {
+      flex: 1;
+      height: 6px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .prob-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.6s ease;
+    }
+    .prob-val {
+      font-weight: 700;
+      font-size: 0.85rem;
+      min-width: 42px;
+      text-align: right;
+    }
+    .ev-val {
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .status-active  { background: rgba(0,169,157,0.2); color: var(--teal); }
+    .status-lost    { background: rgba(228,0,43,0.2);  color: var(--red); }
+    .status-winner  { background: rgba(245,162,0,0.3); color: var(--gold); }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.9rem;
+    }
+    .empty-state .big { font-size: 3rem; margin-bottom: 1rem; }
+
+    /* ── TOURNAMENT STATUS ────────────────────────────── */
+    .groups-status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .status-group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .status-group-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+    .status-team-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0;
+      font-size: 0.85rem;
+    }
+    .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-active    { background: var(--teal); }
+    .dot-eliminated { background: var(--red); }
+    .dot-winner    { background: var(--gold); }
+
+    /* ── ADMIN PANEL ─────────────────────────────────── */
+    .admin-panel {
+      background: rgba(228,0,43,0.05);
+      border: 1px solid rgba(228,0,43,0.2);
+      border-radius: 20px;
+      padding: 2rem;
+      display: none;
+    }
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .admin-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--red);
+    }
+    .admin-teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.8rem;
+    }
+    .admin-group-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+    .admin-team-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.82rem;
+    }
+    .admin-team-row:last-child { margin-bottom: 0; }
+    .admin-team-name { flex: 1; }
+    .admin-btns { display: flex; gap: 0.3rem; }
+
+    /* admin unlock */
+    .admin-lock {
+      text-align: center;
+      padding: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .admin-lock:hover { border-color: var(--red); }
+    .admin-lock-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .admin-lock-text {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── WINNER BANNER ───────────────────────────────── */
+    .winner-banner {
+      background: linear-gradient(135deg, rgba(245,162,0,0.2), rgba(228,0,43,0.15));
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      display: none;
+    }
+    .winner-banner.visible { display: block; }
+    .winner-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+    }
+    .winner-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+    .winner-list li {
+      background: rgba(245,162,0,0.2);
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      padding: 0.5rem 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 1px;
+    }
+
+    /* ── TOAST ────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--teal);
+      color: var(--white);
+      padding: 1rem 1.5rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 999;
+      max-width: 320px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.error { background: var(--red); }
+
+    /* ── MODAL ─────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,10,30,0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      display: none;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #012;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .modal h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 3px;
+      color: var(--red);
+      margin-bottom: 1rem;
+    }
+    .modal input {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-size: 1rem;
+      outline: none;
+      text-align: center;
+      letter-spacing: 4px;
+      margin-bottom: 1rem;
+    }
+    .modal input:focus { border-color: var(--red); }
+    .modal-btns { display: flex; gap: 0.8rem; justify-content: center; }
+
+    /* scrollbar global */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,169,157,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══ HERO ════════════════════════════════════════════ -->
+<header class="hero">
+  <nav class="hero-nav">
+    <div class="brand">⚽ WC 2026 | Ставки</div>
+    <button class="pool-badge" onclick="scrollTo('bets')">💰 Призовой фонд: <span id="pool-nav">0 ₽</span></button>
+  </nav>
+
+  <div class="trophy-icon">🏆</div>
+  <h1>WORLD CUP 2026</h1>
+  <div class="subtitle">Кто возьмёт трофей? Сделайте ставку</div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="val" id="stat-teams">48</div>
+      <div class="lbl">команд в игре</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val" id="stat-bets">0</div>
+      <div class="lbl">ставок сделано</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val" id="stat-pool">0 ₽</div>
+      <div class="lbl">призовой фонд</div>
+    </div>
+    <div class="hero-stat">
+      <div class="val" id="stat-active">48</div>
+      <div class="lbl">активных команд</div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="scrollTo('bet-form')">Сделать ставку</button>
+</header>
+
+<!-- ═══ WINNER BANNER ═══════════════════════════════════ -->
+<div class="section">
+  <div class="winner-banner" id="winner-banner">
+    <div style="font-size:3rem;margin-bottom:0.5rem">🏆🎉🏆</div>
+    <h2>ЧЕМПИОН МИРА 2026!</h2>
+    <div id="winner-team-name" style="font-size:1.5rem;color:var(--white);margin-bottom:0.5rem"></div>
+    <div style="color:rgba(255,255,255,0.6);font-size:0.9rem">Победители пула ставок:</div>
+    <ul class="winner-list" id="winner-list"></ul>
+    <div style="margin-top:1rem;font-size:1.1rem;color:var(--gold);font-weight:700" id="winner-prize"></div>
+    <div id="winner-charity" style="display:none;margin-top:1rem;font-size:0.88rem;color:rgba(255,255,255,0.5)">
+      Весь призовой фонд будет перечислен в фонд <strong style="color:rgba(255,255,255,0.75)">"Обнажённые сердца"</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BET FORM ════════════════════════════════════════ -->
+<div class="section" id="bet-form">
+  <div class="section-title">Сделать ставку</div>
+  <div class="section-sub">Выберите до 3 команд — претендентов на победу</div>
+  <div class="divider"></div>
+
+  <div class="form-card">
+    <div class="form-row">
+      <div class="field">
+        <label>Ваше имя</label>
+        <input type="text" id="inp-name" placeholder="Иван Петров" maxlength="50">
+      </div>
+      <div class="field">
+        <label>Сумма ставки</label>
+        <div style="background:rgba(255,255,255,0.06);border:1px solid var(--border);border-radius:12px;padding:0.85rem 1rem;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:1.1rem;font-weight:700;color:var(--gold)">1 000 ₽</span>
+          <span style="font-size:0.72rem;color:rgba(255,255,255,0.4);letter-spacing:1px;text-transform:uppercase">Фиксированная</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment note -->
+    <div style="margin-bottom:1.5rem;background:rgba(0,169,157,0.08);border:1px solid rgba(0,169,157,0.25);border-radius:16px;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:0.7rem">
+      <div style="display:flex;align-items:center;gap:0.6rem;font-weight:700;font-size:0.95rem">
+        💳 Для участия переведите <span style="color:var(--gold)">1 000 ₽</span> по ссылке:
+      </div>
+      <a href="https://messenger.online.sberbank.ru/sl/7ImEHsVQf8UmUJn8K"
+         target="_blank"
+         style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#21a038,#1a7d2e);color:#fff;font-weight:700;font-size:0.9rem;padding:0.7rem 1.4rem;border-radius:100px;text-decoration:none;width:fit-content;transition:opacity 0.2s"
+         onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z" fill="white"/></svg>
+        Перевести через СберБанк
+      </a>
+      <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);line-height:1.6">
+        По окончании чемпионата победители получат выигрыш переводом.<br>
+        <span style="color:rgba(255,255,255,0.35)">Если победителя не будет — вся сумма будет перечислена в фонд <strong style="color:rgba(255,255,255,0.55)">"Обнажённые сердца"</strong>.</span>
+      </div>
+    </div>
+
+    <div class="team-select-label">
+      Выберите команды (до 3)
+      <span class="selected-count" id="sel-count">0 / 3</span>
+    </div>
+
+    <div class="groups-grid" id="team-selector"></div>
+
+    <div class="form-footer">
+      <div>
+        <div id="form-error"></div>
+        <div class="form-hint">Если победит несколько ставивших — приз делится поровну</div>
+      </div>
+      <button class="btn-primary" onclick="submitBet()">Поставить ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ BETS TABLE ══════════════════════════════════════ -->
+<div class="section" id="bets">
+  <div class="section-title">Таблица ставок</div>
+  <div class="section-sub">Шансы и ожидаемый выигрыш обновляются автоматически</div>
+  <div class="divider"></div>
+
+  <div id="bets-container">
+    <div class="empty-state">
+      <div class="big">🎲</div>
+      Ставок пока нет. Будьте первым!
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TOURNAMENT STATUS ════════════════════════════════ -->
+<div class="section">
+  <div class="section-title">Статус турнира</div>
+  <div class="section-sub">Текущее состояние команд</div>
+  <div class="divider"></div>
+  <div class="groups-status-grid" id="tournament-status"></div>
+</div>
+
+<!-- ═══ ADMIN ═══════════════════════════════════════════ -->
+<div class="section" id="admin-section">
+  <div class="admin-lock" id="admin-lock" onclick="openAdminModal()">
+    <div class="admin-lock-icon">🔒</div>
+    <div class="admin-lock-text">Управление турниром (только для админа)</div>
+  </div>
+
+  <div class="admin-panel" id="admin-panel">
+    <div class="admin-header">
+      <div class="admin-title">⚙ Управление турниром</div>
+      <div style="display:flex;gap:0.8rem;flex-wrap:wrap">
+        <a href="https://www.championat.com/football/_worldcup/tournament/6858/table/" target="_blank" class="btn-secondary">
+          📊 Таблица championat.com
+        </a>
+        <button class="btn-danger" onclick="lockAdmin()">🔒 Закрыть</button>
+      </div>
+    </div>
+    <div style="font-size:0.82rem;color:rgba(255,255,255,0.45);margin-bottom:1.5rem">
+      Отмечайте выбывшие команды или объявляйте победителя чемпионата
+    </div>
+    <div class="admin-teams-grid" id="admin-teams"></div>
+    <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;gap:1rem;flex-wrap:wrap">
+      <button class="btn-restore" onclick="resetTournament()">↺ Сбросить турнир</button>
+      <button class="btn-danger" onclick="clearAllBets()">🗑 Удалить все ставки</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ══════════════════════════════════════════ -->
+<footer>
+  FIFA WORLD CUP 2026™ · USA · CANADA · MEXICO · Неофициальная страница ставок для друзей
+</footer>
+
+<!-- ═══ TOAST ════════════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══ ADMIN MODAL ══════════════════════════════════════ -->
+<div class="modal-overlay" id="admin-modal">
+  <div class="modal">
+    <h3>🔐 Вход для админа</h3>
+    <div style="font-size:0.85rem;color:rgba(255,255,255,0.5);margin-bottom:1rem">Введите пароль</div>
+    <input type="password" id="admin-pass-input" placeholder="••••••" onkeydown="if(event.key==='Enter')checkAdminPass()">
+    <div id="admin-pass-error" style="color:var(--red);font-size:0.82rem;min-height:1.2em;margin-bottom:0.8rem"></div>
+    <div class="modal-btns">
+      <button class="btn-secondary" onclick="closeAdminModal()">Отмена</button>
+      <button class="btn-primary" onclick="checkAdminPass()">Войти</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ────────────────────────────────────────────────
+const GROUPS = {
+  'A': ['Мексика','ЮАР','Южная Корея','Чехия'],
+  'B': ['Канада','Швейцария','Катар','Босния и Герцеговина'],
+  'C': ['Бразилия','Марокко','Гаити','Шотландия'],
+  'D': ['США','Парагвай','Австралия','Турция'],
+  'E': ['Германия','Кюрасао','Кот-д\'Ивуар','Эквадор'],
+  'F': ['Нидерланды','Япония','Тунис','Швеция'],
+  'G': ['Бельгия','Египет','Иран','Новая Зеландия'],
+  'H': ['Испания','Кабо-Верде','Саудовская Аравия','Уругвай'],
+  'I': ['Франция','Сенегал','Норвегия','Ирак'],
+  'J': ['Аргентина','Алжир','Австрия','Иордания'],
+  'K': ['Португалия','Колумбия','Узбекистан','ДР Конго'],
+  'L': ['Англия','Хорватия','Гана','Панама']
+};
+
+const FLAGS = {
+  'Мексика':'🇲🇽','ЮАР':'🇿🇦','Южная Корея':'🇰🇷','Чехия':'🇨🇿',
+  'Канада':'🇨🇦','Швейцария':'🇨🇭','Катар':'🇶🇦','Босния и Герцеговина':'🇧🇦',
+  'Бразилия':'🇧🇷','Марокко':'🇲🇦','Гаити':'🇭🇹','Шотландия':'🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  'США':'🇺🇸','Парагвай':'🇵🇾','Австралия':'🇦🇺','Турция':'🇹🇷',
+  'Германия':'🇩🇪','Кюрасао':'🇨🇼','Кот-д\'Ивуар':'🇨🇮','Эквадор':'🇪🇨',
+  'Нидерланды':'🇳🇱','Япония':'🇯🇵','Тунис':'🇹🇳','Швеция':'🇸🇪',
+  'Бельгия':'🇧🇪','Египет':'🇪🇬','Иран':'🇮🇷','Новая Зеландия':'🇳🇿',
+  'Испания':'🇪🇸','Кабо-Верде':'🇨🇻','Саудовская Аравия':'🇸🇦','Уругвай':'🇺🇾',
+  'Франция':'🇫🇷','Сенегал':'🇸🇳','Норвегия':'🇳🇴','Ирак':'🇮🇶',
+  'Аргентина':'🇦🇷','Алжир':'🇩🇿','Австрия':'🇦🇹','Иордания':'🇯🇴',
+  'Португалия':'🇵🇹','Колумбия':'🇨🇴','Узбекистан':'🇺🇿','ДР Конго':'🇨🇩',
+  'Англия':'🏴󠁧󠁢󠁥󠁮󠁧󠁿','Хорватия':'🇭🇷','Гана':'🇬🇭','Панама':'🇵🇦'
+};
+
+const ALL_TEAMS = Object.values(GROUPS).flat();
+const ADMIN_PASSWORD = 'wc2026admin';
+
+// ── STATE ───────────────────────────────────────────────
+let state = loadState();
+
+function defaultState() {
+  const ts = {};
+  ALL_TEAMS.forEach(t => ts[t] = 'active'); // 'active' | 'eliminated' | 'winner'
+  return { bets: [], teamStatus: ts, adminUnlocked: false };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('wc2026_state');
+    if (!raw) return defaultState();
+    const s = JSON.parse(raw);
+    // ensure all teams exist
+    ALL_TEAMS.forEach(t => { if (!s.teamStatus[t]) s.teamStatus[t] = 'active'; });
+    s.adminUnlocked = false;
+    return s;
+  } catch { return defaultState(); }
+}
+
+function saveState() {
+  const toSave = { bets: state.bets, teamStatus: state.teamStatus };
+  localStorage.setItem('wc2026_state', JSON.stringify(toSave));
+}
+
+// ── CALCULATIONS ─────────────────────────────────────────
+function getActiveTeams() {
+  return ALL_TEAMS.filter(t => state.teamStatus[t] === 'active');
+}
+
+function getWinner() {
+  return ALL_TEAMS.find(t => state.teamStatus[t] === 'winner') || null;
+}
+
+function getPrizePool() {
+  return state.bets.reduce((s, b) => s + (b.amount || 0), 0);
+}
+
+/**
+ * Two-pass calculation with redistribution:
+ *
+ * Pass 1 — compute P_i for each player:
+ *   P_i = 1 − (1 − 1/n)^k   where n = active teams, k = player's active picks
+ *
+ * Pass 2 — normalize so eliminated players' stakes flow to survivors:
+ *   expectedWin_i = (P_i / Σ P_j) × totalPool
+ *
+ * Result: as teams are knocked out, the pot of eliminated bettors is
+ * automatically redistributed proportionally among still-active players.
+ */
+function calculateStats() {
+  const winner = getWinner();
+  const active = getActiveTeams();
+  const pool   = getPrizePool();
+  const n      = active.length;
+
+  // ── Tournament over ──────────────────────────────────────
+  if (winner) {
+    const coWinners = state.bets.filter(b => b.teams.includes(winner));
+    return state.bets.map(bet => {
+      const wonTeam    = bet.teams.includes(winner) ? winner : null;
+      const aliveTeams = bet.teams.filter(t => state.teamStatus[t] !== 'eliminated');
+      return {
+        ...bet,
+        aliveTeams,
+        wonTeam,
+        probability:  wonTeam ? 1 : 0,
+        expectedWin:  wonTeam ? pool / coWinners.length : 0,
+        redistributed: 0,
+        status: wonTeam ? 'winner' : 'lost'
+      };
+    }).sort((a, b) => b.probability - a.probability);
+  }
+
+  // ── In progress ──────────────────────────────────────────
+  const pPerTeam = n > 0 ? 1 / n : 0;
+
+  // Pass 1: probability per player
+  const playerData = state.bets.map(bet => {
+    const aliveTeams = bet.teams.filter(t => state.teamStatus[t] === 'active');
+    const k = aliveTeams.length;
+    const probability = (k > 0 && n > 0) ? 1 - Math.pow(1 - pPerTeam, k) : 0;
+    return { ...bet, aliveTeams, wonTeam: null, probability };
+  });
+
+  // Pass 2: normalize expected win — eliminated stakes flow to survivors
+  const totalProb    = playerData.reduce((s, p) => s + p.probability, 0);
+  const eliminatedPool = state.bets
+    .filter(b => b.teams.every(t => state.teamStatus[t] === 'eliminated'))
+    .reduce((s, b) => s + (b.amount || 0), 0);
+
+  return playerData.map(p => {
+    const share = totalProb > 0 ? (p.probability / totalProb) * pool : 0;
+    // how much of the redistributed pot this player is absorbing
+    const redistShare = totalProb > 0 ? (p.probability / totalProb) * eliminatedPool : 0;
+    return {
+      ...p,
+      expectedWin:   Math.round(share),
+      redistributed: Math.round(redistShare),
+      status: p.aliveTeams.length === 0 ? 'lost' : 'active'
+    };
+  }).sort((a, b) => b.probability - a.probability);
+}
+
+// ── SELECTED TEAMS IN FORM ──────────────────────────────
+let formSelected = [];
+
+function toggleTeam(team) {
+  if (state.teamStatus[team] !== 'active') return;
+  const idx = formSelected.indexOf(team);
+  if (idx >= 0) {
+    formSelected.splice(idx, 1);
+  } else {
+    if (formSelected.length >= 3) { showToast('Максимум 3 команды', true); return; }
+    formSelected.push(team);
+  }
+  renderTeamSelector();
+}
+
+// ── RENDER ───────────────────────────────────────────────
+function renderAll() {
+  renderTeamSelector();
+  renderBets();
+  renderTournamentStatus();
+  if (state.adminUnlocked) renderAdminTeams();
+  renderHeroStats();
+  renderWinnerBanner();
+}
+
+function renderHeroStats() {
+  const active = getActiveTeams().length;
+  const pool   = getPrizePool();
+  document.getElementById('stat-teams').textContent = ALL_TEAMS.length;
+  document.getElementById('stat-bets').textContent  = state.bets.length;
+  document.getElementById('stat-pool').textContent  = formatMoney(pool);
+  document.getElementById('stat-active').textContent = active;
+  document.getElementById('pool-nav').textContent   = formatMoney(pool);
+}
+
+function renderTeamSelector() {
+  const el = document.getElementById('team-selector');
+  el.innerHTML = '';
+  document.getElementById('sel-count').textContent = formSelected.length + ' / 3';
+
+  Object.entries(GROUPS).forEach(([grp, teams]) => {
+    const block = document.createElement('div');
+    block.className = 'group-block';
+    block.innerHTML = `<div class="group-header">ГРУППА ${grp}</div>`;
+
+    teams.forEach(team => {
+      const status  = state.teamStatus[team];
+      const sel     = formSelected.includes(team);
+      const maxed   = !sel && formSelected.length >= 3;
+      const flag    = FLAGS[team] || '🏳';
+
+      const btn = document.createElement('button');
+      btn.className = 'team-btn' +
+        (sel ? ' selected' : '') +
+        (status === 'eliminated' ? ' eliminated' : '') +
+        (status === 'winner' ? ' winner-team' : '') +
+        (maxed || status === 'eliminated' ? ' disabled' : '');
+      btn.innerHTML = `
+        <span>${flag}</span>
+        <span>${team}</span>
+        ${status === 'winner' ? '<span style="margin-left:auto">🏆</span>' : ''}
+        ${status === 'eliminated' ? '<span style="margin-left:auto;font-size:0.75rem">выбыла</span>' : ''}
+        <span class="check-icon">✓</span>
+      `;
+      if (status === 'active' && !maxed) {
+        btn.onclick = () => toggleTeam(team);
+      }
+      block.appendChild(btn);
+    });
+
+    el.appendChild(block);
+  });
+}
+
+function renderBets() {
+  const container = document.getElementById('bets-container');
+  const stats = calculateStats();
+
+  if (stats.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="big">🎲</div>Ставок пока нет. Будьте первым!</div>`;
+    return;
+  }
+
+  const maxProb = Math.max(...stats.map(s => s.probability), 0.001);
+
+  const rows = stats.map((s, i) => {
+    const teamTags = s.teams.map(t => {
+      const ts = state.teamStatus[t];
+      const cls = ts === 'winner' ? 'won' : ts === 'eliminated' ? 'out' : 'alive';
+      return `<span class="team-tag ${cls}">${FLAGS[t]||'🏳'} ${t}</span>`;
+    }).join('');
+
+    const probPct = (s.probability * 100).toFixed(1);
+    const barPct  = (s.probability / maxProb * 100).toFixed(1);
+    const barColor = s.probability > 0.3 ? 'var(--teal)' :
+                     s.probability > 0.1 ? 'var(--gold)' : 'var(--red)';
+
+    const statusBadge =
+      s.status === 'winner' ? '<span class="status-badge status-winner">🏆 Победитель</span>' :
+      s.status === 'lost'   ? '<span class="status-badge status-lost">Выбыл</span>' :
+                              '<span class="status-badge status-active">В игре</span>';
+
+    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '';
+
+    // Show redistributed bonus if eliminated players' stakes flowed here
+    const redistBadge = (s.redistributed > 0 && s.status === 'active')
+      ? `<span title="Сюда перетекли ставки выбывших участников" style="display:inline-block;margin-left:0.4rem;font-size:0.7rem;color:var(--teal);background:rgba(0,169,157,0.15);border:1px solid rgba(0,169,157,0.35);border-radius:100px;padding:0.1rem 0.5rem;white-space:nowrap">+${formatMoney(s.redistributed)} от выбывших</span>`
+      : '';
+
+    return `
+      <tr>
+        <td class="rank">${medal || (i+1)}</td>
+        <td class="player-name">${escHtml(s.name)}</td>
+        <td>${teamTags}</td>
+        <td style="color:var(--gold);font-weight:600">${formatMoney(s.amount)}</td>
+        <td>
+          <div class="prob-bar-wrap">
+            <div class="prob-bar"><div class="prob-fill" style="width:${barPct}%;background:${barColor}"></div></div>
+            <div class="prob-val" style="color:${barColor}">${probPct}%</div>
+          </div>
+        </td>
+        <td class="ev-val">${formatMoney(s.expectedWin)}${redistBadge}</td>
+        <td>${statusBadge}</td>
+      </tr>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Участник</th>
+            <th>Команды</th>
+            <th>Ставка</th>
+            <th>Шанс победы</th>
+            <th>Ожид. выигрыш</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+function renderTournamentStatus() {
+  const el = document.getElementById('tournament-status');
+  el.innerHTML = '';
+
+  Object.entries(GROUPS).forEach(([grp, teams]) => {
+    const card = document.createElement('div');
+    card.className = 'status-group-card';
+    card.innerHTML = `<div class="status-group-title">ГРУППА ${grp}</div>`;
+
+    teams.forEach(team => {
+      const ts  = state.teamStatus[team];
+      const cls = ts === 'winner' ? 'dot-winner' : ts === 'eliminated' ? 'dot-eliminated' : 'dot-active';
+      const lbl = ts === 'winner' ? '🏆 Чемпион' : ts === 'eliminated' ? 'Выбыла' : 'В игре';
+      const row = document.createElement('div');
+      row.className = 'status-team-row';
+      row.innerHTML = `
+        <div class="dot ${cls}"></div>
+        <span>${FLAGS[team]||'🏳'} ${team}</span>
+        <span style="margin-left:auto;font-size:0.72rem;color:rgba(255,255,255,0.4)">${lbl}</span>
+      `;
+      card.appendChild(row);
+    });
+
+    el.appendChild(card);
+  });
+}
+
+function renderAdminTeams() {
+  const el = document.getElementById('admin-teams');
+  if (!el) return;
+  el.innerHTML = '';
+
+  Object.entries(GROUPS).forEach(([grp, teams]) => {
+    const card = document.createElement('div');
+    card.className = 'admin-group-card';
+    card.innerHTML = `<div class="status-group-title">ГРУППА ${grp}</div>`;
+
+    teams.forEach(team => {
+      const ts  = state.teamStatus[team];
+      const row = document.createElement('div');
+      row.className = 'admin-team-row';
+
+      const dotCls = ts === 'winner' ? 'dot-winner' : ts === 'eliminated' ? 'dot-eliminated' : 'dot-active';
+
+      row.innerHTML = `
+        <div class="dot ${dotCls}"></div>
+        <div class="admin-team-name">${FLAGS[team]||'🏳'} ${team}</div>
+        <div class="admin-btns">
+          ${ts !== 'eliminated' && ts !== 'winner'
+            ? `<button class="btn-danger" onclick="eliminateTeam('${team.replace(/'/g,"\\'")}')">✗</button>` : ''}
+          ${ts !== 'winner'
+            ? `<button class="btn-winner" onclick="declareWinner('${team.replace(/'/g,"\\'")}')">🏆</button>` : ''}
+          ${ts !== 'active'
+            ? `<button class="btn-restore" onclick="restoreTeam('${team.replace(/'/g,"\\'")}')">↺</button>` : ''}
+        </div>
+      `;
+      card.appendChild(row);
+    });
+
+    el.appendChild(card);
+  });
+}
+
+function renderWinnerBanner() {
+  const winner = getWinner();
+  const banner = document.getElementById('winner-banner');
+  if (!winner) { banner.classList.remove('visible'); return; }
+
+  const pool = getPrizePool();
+  const coWinners = state.bets.filter(b => b.teams.includes(winner));
+  const share = coWinners.length > 0 ? Math.round(pool / coWinners.length) : 0;
+
+  document.getElementById('winner-team-name').textContent = (FLAGS[winner]||'') + ' ' + winner;
+  document.getElementById('winner-list').innerHTML =
+    coWinners.length > 0
+      ? coWinners.map(b => `<li>${escHtml(b.name)}</li>`).join('')
+      : '<li style="color:rgba(255,255,255,0.5)">Никто не угадал</li>';
+  document.getElementById('winner-prize').textContent =
+    coWinners.length > 0
+      ? `Каждый получает: ${formatMoney(share)}`
+      : `${formatMoney(pool)} будут перечислены в фонд "Обнажённые сердца"`;
+  document.getElementById('winner-charity').style.display =
+    coWinners.length === 0 ? 'block' : 'none';
+
+  banner.classList.add('visible');
+}
+
+// ── ACTIONS ──────────────────────────────────────────────
+function submitBet() {
+  const name   = document.getElementById('inp-name').value.trim();
+  const amount = 1000;
+  const err    = document.getElementById('form-error');
+
+  if (!name) { err.textContent = 'Введите ваше имя'; return; }
+  if (formSelected.length === 0) { err.textContent = 'Выберите хотя бы одну команду'; return; }
+
+  const duplicate = state.bets.find(b => b.name.toLowerCase() === name.toLowerCase());
+  if (duplicate) { err.textContent = 'Участник с таким именем уже есть. Измените имя.'; return; }
+
+  err.textContent = '';
+  state.bets.push({ name, amount, teams: [...formSelected], ts: Date.now() });
+  saveState();
+
+  formSelected = [];
+  document.getElementById('inp-name').value = '';
+
+  renderAll();
+  showToast(`✅ Ставка принята, ${name}!`);
+  scrollTo('bets');
+}
+
+function eliminateTeam(team) {
+  state.teamStatus[team] = 'eliminated';
+  saveState();
+  renderAll();
+  showToast(`❌ ${team} выбыла из турнира`);
+}
+
+function declareWinner(team) {
+  if (!confirm(`Объявить ${team} чемпионом мира 2026?`)) return;
+  // clear previous winner
+  ALL_TEAMS.forEach(t => { if (state.teamStatus[t] === 'winner') state.teamStatus[t] = 'eliminated'; });
+  state.teamStatus[team] = 'winner';
+  saveState();
+  renderAll();
+  showToast(`🏆 ${team} — Чемпион мира!`);
+}
+
+function restoreTeam(team) {
+  state.teamStatus[team] = 'active';
+  saveState();
+  renderAll();
+  showToast(`↺ ${team} восстановлена`);
+}
+
+function resetTournament() {
+  if (!confirm('Сбросить все статусы команд (ставки сохранятся)?')) return;
+  ALL_TEAMS.forEach(t => state.teamStatus[t] = 'active');
+  saveState();
+  renderAll();
+  showToast('Турнир сброшен');
+}
+
+function clearAllBets() {
+  if (!confirm('Удалить ВСЕ ставки? Это действие необратимо!')) return;
+  state.bets = [];
+  saveState();
+  renderAll();
+  showToast('Все ставки удалены');
+}
+
+// ── ADMIN MODAL ──────────────────────────────────────────
+function openAdminModal() {
+  if (state.adminUnlocked) { document.getElementById('admin-panel').style.display='block'; return; }
+  document.getElementById('admin-modal').classList.add('open');
+  setTimeout(() => document.getElementById('admin-pass-input').focus(), 100);
+}
+
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('open');
+  document.getElementById('admin-pass-input').value = '';
+  document.getElementById('admin-pass-error').textContent = '';
+}
+
+function checkAdminPass() {
+  const pass = document.getElementById('admin-pass-input').value;
+  if (pass === ADMIN_PASSWORD) {
+    state.adminUnlocked = true;
+    closeAdminModal();
+    document.getElementById('admin-lock').style.display = 'none';
+    const panel = document.getElementById('admin-panel');
+    panel.style.display = 'block';
+    renderAdminTeams();
+    showToast('Панель администратора открыта');
+  } else {
+    document.getElementById('admin-pass-error').textContent = 'Неверный пароль';
+    document.getElementById('admin-pass-input').value = '';
+  }
+}
+
+function lockAdmin() {
+  state.adminUnlocked = false;
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('admin-lock').style.display = 'block';
+}
+
+// ── UTILS ────────────────────────────────────────────────
+function scrollTo(id) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function formatMoney(n) {
+  if (!n && n !== 0) return '—';
+  return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(n);
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error' : '') + ' show';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = 'toast' + (isError ? ' error' : ''), 3000);
+}
+
+// Enter key in admin modal
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeAdminModal();
+});
+
+// ── INIT ─────────────────────────────────────────────────
+renderAll();
+</script>
+</body>
+</html>
