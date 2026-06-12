@@ -772,10 +772,7 @@
 <!-- ═══ HERO ════════════════════════════════════════════ -->
 <header class="hero">
   <nav class="hero-nav">
-    <div class="brand" style="display:flex;align-items:center;gap:0.6rem">
-      ⚽ WC 2026 | Ставки
-      <span id="sync-dot" title="Синхронизация..." style="width:8px;height:8px;border-radius:50%;background:#F5A200;display:inline-block;flex-shrink:0;transition:background 0.4s"></span>
-    </div>
+    <div class="brand">⚽ WC 2026 | Ставки</div>
     <button class="pool-badge" onclick="scrollTo('bets')">💰 Призовой фонд: <span id="pool-nav">0 ₽</span></button>
   </nav>
 
@@ -1048,10 +1045,7 @@ async function syncLoop() {
 }
 
 function setSyncDot(status) {
-  const dot = document.getElementById('sync-dot');
-  if (!dot) return;
-  dot.title = status === 'ok' ? 'Синхронизировано' : status === 'loading' ? 'Синхронизация...' : 'Ошибка связи';
-  dot.style.background = status === 'ok' ? '#00A99D' : status === 'loading' ? '#F5A200' : '#E4002B';
+  if (status === 'error') showToast('Ошибка связи с базой данных', true);
 }
 
 // ── CALCULATIONS ─────────────────────────────────────────
