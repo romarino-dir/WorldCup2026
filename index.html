@@ -772,7 +772,10 @@
 <!-- ═══ HERO ════════════════════════════════════════════ -->
 <header class="hero">
   <nav class="hero-nav">
-    <div class="brand">⚽ WC 2026 | Ставки</div>
+    <div class="brand" style="display:flex;align-items:center;gap:0.6rem">
+      ⚽ WC 2026 | Ставки
+      <span id="sync-dot" title="Синхронизация..." style="width:8px;height:8px;border-radius:50%;background:#F5A200;display:inline-block;flex-shrink:0;transition:background 0.4s"></span>
+    </div>
     <button class="pool-badge" onclick="scrollTo('bets')">💰 Призовой фонд: <span id="pool-nav">0 ₽</span></button>
   </nav>
 
@@ -979,31 +982,76 @@ const FLAGS = {
 
 const ALL_TEAMS = Object.values(GROUPS).flat();
 const ADMIN_PASSWORD = 'wc2026admin';
+const DB_URL = 'https://wc2026bets-e1737-default-rtdb.firebaseio.com';
 
 // ── STATE ───────────────────────────────────────────────
-let state = loadState();
+let state = defaultState();
+let lastDataHash = '';
 
 function defaultState() {
   const ts = {};
-  ALL_TEAMS.forEach(t => ts[t] = 'active'); // 'active' | 'eliminated' | 'winner'
+  ALL_TEAMS.forEach(t => ts[t] = 'active');
   return { bets: [], teamStatus: ts, adminUnlocked: false };
 }
 
-function loadState() {
-  try {
-    const raw = localStorage.getItem('wc2026_state');
-    if (!raw) return defaultState();
-    const s = JSON.parse(raw);
-    // ensure all teams exist
-    ALL_TEAMS.forEach(t => { if (!s.teamStatus[t]) s.teamStatus[t] = 'active'; });
-    s.adminUnlocked = false;
-    return s;
-  } catch { return defaultState(); }
+function normalizeState(data) {
+  if (!data) return;
+  state.bets = data.bets || [];
+  state.teamStatus = data.teamStatus || {};
+  ALL_TEAMS.forEach(t => { if (!state.teamStatus[t]) state.teamStatus[t] = 'active'; });
 }
 
-function saveState() {
-  const toSave = { bets: state.bets, teamStatus: state.teamStatus };
-  localStorage.setItem('wc2026_state', JSON.stringify(toSave));
+async function loadFromFirebase() {
+  try {
+    setSyncDot('loading');
+    const res = await fetch(`${DB_URL}/data.json`);
+    const data = await res.json();
+    normalizeState(data);
+    setSyncDot('ok');
+  } catch(e) {
+    setSyncDot('error');
+    console.error('Firebase load:', e);
+  }
+}
+
+async function saveState() {
+  try {
+    setSyncDot('loading');
+    await fetch(`${DB_URL}/data.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bets: state.bets, teamStatus: state.teamStatus })
+    });
+    setSyncDot('ok');
+  } catch(e) {
+    setSyncDot('error');
+    showToast('Ошибка сохранения — проверьте интернет', true);
+  }
+}
+
+// Авто-синхронизация: тихо подтягивает изменения от других устройств
+async function syncLoop() {
+  try {
+    const res = await fetch(`${DB_URL}/data.json`);
+    const data = await res.json();
+    const hash = JSON.stringify(data);
+    if (hash !== lastDataHash) {
+      lastDataHash = hash;
+      normalizeState(data);
+      renderAll();
+    }
+    setSyncDot('ok');
+  } catch(e) {
+    setSyncDot('error');
+  }
+  setTimeout(syncLoop, 5000);
+}
+
+function setSyncDot(status) {
+  const dot = document.getElementById('sync-dot');
+  if (!dot) return;
+  dot.title = status === 'ok' ? 'Синхронизировано' : status === 'loading' ? 'Синхронизация...' : 'Ошибка связи';
+  dot.style.background = status === 'ok' ? '#00A99D' : status === 'loading' ? '#F5A200' : '#E4002B';
 }
 
 // ── CALCULATIONS ─────────────────────────────────────────
@@ -1318,7 +1366,7 @@ function renderWinnerBanner() {
 }
 
 // ── ACTIONS ──────────────────────────────────────────────
-function submitBet() {
+async function submitBet() {
   const name   = document.getElementById('inp-name').value.trim();
   const amount = 1000;
   const err    = document.getElementById('form-error');
@@ -1331,7 +1379,7 @@ function submitBet() {
 
   err.textContent = '';
   state.bets.push({ name, amount, teams: [...formSelected], ts: Date.now() });
-  saveState();
+  await saveState();
 
   formSelected = [];
   document.getElementById('inp-name').value = '';
@@ -1341,42 +1389,41 @@ function submitBet() {
   scrollTo('bets');
 }
 
-function eliminateTeam(team) {
+async function eliminateTeam(team) {
   state.teamStatus[team] = 'eliminated';
-  saveState();
+  await saveState();
   renderAll();
   showToast(`❌ ${team} выбыла из турнира`);
 }
 
-function declareWinner(team) {
+async function declareWinner(team) {
   if (!confirm(`Объявить ${team} чемпионом мира 2026?`)) return;
-  // clear previous winner
   ALL_TEAMS.forEach(t => { if (state.teamStatus[t] === 'winner') state.teamStatus[t] = 'eliminated'; });
   state.teamStatus[team] = 'winner';
-  saveState();
+  await saveState();
   renderAll();
   showToast(`🏆 ${team} — Чемпион мира!`);
 }
 
-function restoreTeam(team) {
+async function restoreTeam(team) {
   state.teamStatus[team] = 'active';
-  saveState();
+  await saveState();
   renderAll();
   showToast(`↺ ${team} восстановлена`);
 }
 
-function resetTournament() {
+async function resetTournament() {
   if (!confirm('Сбросить все статусы команд (ставки сохранятся)?')) return;
   ALL_TEAMS.forEach(t => state.teamStatus[t] = 'active');
-  saveState();
+  await saveState();
   renderAll();
   showToast('Турнир сброшен');
 }
 
-function clearAllBets() {
+async function clearAllBets() {
   if (!confirm('Удалить ВСЕ ставки? Это действие необратимо!')) return;
   state.bets = [];
-  saveState();
+  await saveState();
   renderAll();
   showToast('Все ставки удалены');
 }
@@ -1445,7 +1492,11 @@ document.addEventListener('keydown', e => {
 });
 
 // ── INIT ─────────────────────────────────────────────────
-renderAll();
+(async () => {
+  await loadFromFirebase();
+  renderAll();
+  setTimeout(syncLoop, 5000);
+})();
 </script>
 </body>
 </html>
