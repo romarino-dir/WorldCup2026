@@ -428,6 +428,83 @@
       font-weight: 700;
     }
 
+    /* ── MOBILE BETS CARDS ───────────────────────────────── */
+    @media(max-width: 700px) {
+      .table-wrap { border: none; background: transparent; }
+      table, tbody { display: block; }
+      thead { display: none; }
+
+      tbody tr {
+        display: block;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        margin-bottom: 1rem;
+        padding: 0;
+        overflow: hidden;
+      }
+      tbody tr:hover { background: rgba(255,255,255,0.07); }
+
+      /* Rank + name as card header */
+      tbody td.rank {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        width: auto;
+        font-size: 1.3rem;
+        color: var(--gold);
+        padding: 0.9rem 1rem 0.7rem;
+        border-bottom: 1px solid var(--border);
+      }
+      tbody td.player-name {
+        font-size: 1rem;
+        color: var(--white);
+      }
+      /* merge rank + name visually: name rides alongside rank in same row */
+      tbody td.rank::after {
+        content: attr(data-name);
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--white);
+        letter-spacing: 0;
+      }
+      tbody td.player-name { display: none; }
+
+      /* Regular data rows */
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.6rem 1rem;
+        font-size: 0.88rem;
+        border-top: 1px solid rgba(255,255,255,0.05);
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.4);
+        flex-shrink: 0;
+      }
+      tbody td:empty { display: none; }
+
+      /* Teams cell: wrap tags */
+      tbody td.td-teams {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      tbody td.td-teams::before { margin-bottom: 0.3rem; }
+      .team-tag { white-space: normal; }
+
+      /* Probability bar stretches */
+      .prob-bar-wrap { min-width: unset; flex: 1; }
+    }
+
     .prob-bar-wrap {
       display: flex;
       align-items: center;
@@ -1119,18 +1196,18 @@ function renderBets() {
 
     return `
       <tr>
-        <td class="rank">${medal || (i+1)}</td>
+        <td class="rank" data-name="${escHtml(s.name)}">${medal || (i+1)}</td>
         <td class="player-name">${escHtml(s.name)}</td>
-        <td>${teamTags}</td>
-        <td style="color:var(--gold);font-weight:600">${formatMoney(s.amount)}</td>
-        <td>
+        <td class="td-teams" data-label="Команды">${teamTags}</td>
+        <td data-label="Ставка" style="color:var(--gold);font-weight:600">${formatMoney(s.amount)}</td>
+        <td data-label="Шанс победы">
           <div class="prob-bar-wrap">
             <div class="prob-bar"><div class="prob-fill" style="width:${barPct}%;background:${barColor}"></div></div>
             <div class="prob-val" style="color:${barColor}">${probPct}%</div>
           </div>
         </td>
-        <td class="ev-val">${formatMoney(s.expectedWin)}${redistBadge}</td>
-        <td>${statusBadge}</td>
+        <td class="ev-val" data-label="Выигрыш">${formatMoney(s.expectedWin)}${redistBadge}</td>
+        <td data-label="Статус">${statusBadge}</td>
       </tr>`;
   }).join('');
 
